@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LimeLight 决策树可视化</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      min-height: 100vh;
+    }
+    h1 { text-align: center; padding: 24px 0 8px; font-size: 28px; color: #00d4aa; }
+    .subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 16px; }
+    #info { text-align: center; font-size: 16px; color: #ffcc00; min-height: 24px; margin-bottom: 8px; }
+    #canvas-wrap { display: flex; justify-content: center; overflow-x: auto; padding: 0 20px 20px; }
+    canvas { border-radius: 12px; background: #16213e; }
+    .stats { display: flex; justify-content: center; gap: 40px; padding: 12px 0 20px; font-size: 14px; color: #aaa; }
+    .stats span { color: #00d4aa; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>LimeLight 决策树可视化</h1>
+  <p class="subtitle">触碰结局节点，自动高亮该角色路线的完整决策路径</p>
+  <div id="info"></div>
+  <div id="canvas-wrap">
+    <canvas id="tree"></canvas>
+  </div>
+  <div class="stats">
+    <div>角色路线: <span>6</span></div>
+    <div>一周目: <span>4</span> / 二周目: <span>2</span></div>
+    <div>N1 = N2 = <span>6</span></div>
+  </div>
+
+  <script>
+    // ==================== 路线数据 ====================
+    const routes = {
+      "ending-nagi": {
+        character: "阳见惠凪", color: "#ff6b9d", isNG: false,
+        choices: ["阳见同学", "自己寻找", "自己坚持到最后", "冰咖啡", "听取本人意见", "惠凪"],
+      },
+      "ending-mochi": {
+        character: "岛越月望", color: "#ffd93d", isNG: false,
+        choices: ["阳见同学", "自己寻找", "自己坚持到最后", "冰咖啡", "听取本人意见", "月望"],
+      },
+      "ending-anju": {
+        character: "隐杏珠", color: "#6bcb77", isNG: false,
+        choices: ["莉莉子同学", "询问本人", "寻求帮助", "冰茶", "继续思考下去", "之后再联系", "隐杏珠"],
+      },
+      "ending-ririko": {
+        character: "二见原莉莉子", color: "#4d96ff", isNG: false,
+        choices: ["莉莉子同学", "询问本人", "寻求帮助", "冰茶", "继续思考下去", "之后再联系", "莉莉子"],
+      },
+      "ending-miku": {
+        character: "砾川美玖", color: "#c084fc", isNG: true,
+        choices: ["莉莉子同学", "询问本人", "寻求帮助", "冰茶", "继续思考下去", "现在就联系", "惠凪/月望"],
+      },
+      "ending-nanaka": {
+        character: "茶园那优花", color: "#fb923c", isNG: true,
+        choices: ["莉莉子同学", "询问本人", "寻求帮助", "冰茶", "继续思考下去", "之后再联系", "惠凪/月望"],
+      },
+    };
+
+    // ==================== 构建决策树 ====================
+    // 从路线数据构建树结构
+    const treeNodes = {}; // nodeId → { question, options: [{label, next}] }
+
+    function buildTree() {
+      // 收集所有选择点
+      const choicePoints = [];
+
+      // 第一组：惠凪/月望线的前3步
+      choicePoints.push({ chapter: "1-5", question: "告诉谁？", options: ["阳见同学", "莉莉子同学"] });
+      choicePoints.push({ chapter: "2-5", question: "喜欢什么？", options: ["自己寻找", "询问本人"] });
+      choicePoints.push({ chapter: "3-3", question: "没问题吗？", options: ["自己坚持到最后", "寻求帮助"] });
+
+      // 第二组：5-3选择点
+      choicePoints.push({ chapter: "5-3", question: "在意？", options: ["冰咖啡", "冰茶"] });
+      choicePoints.push({ chapter: "5-3", question: "关于月望？", options: ["听取本人意见", "继续思考下去"] });
+      choicePoints.push({ chapter: "5-3", question: "联络？", options: ["现在就联系", "之后再联系"] });
+
+      // 第三组：5-4选择点
+      choicePoints.push({ chapter: "5-4", question: "浴衣？(Save1)", options: ["惠凪", "月望"] });
+      choicePoints.push({ chapter: "5-4", question: "浴衣？(Save3)", options: ["隐杏珠", "莉莉子"] });
+      choicePoints.push({ chapter: "5-4", question: "浴衣？(二周目)", options: ["惠凪/月望"] });
+
+      return choicePoints;
+    }
+
+    const choicePoints = buildTree();
+
+    // ==================== 绘制 ====================
+    const canvas = document.getElementById("tree");
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+
+    // 布局参数
+    const nodeW = 140;
+    const nodeH = 50;
+    const colGap = 180;
+    const rowGap = 70;
+    const padX = 60;
+    const padY = 50;
+
+    // 每列的选择点
+    const columns = [
+      // 第0列：1-5
+      [{ id: "1-5", question: "告诉谁？", options: ["阳见同学", "莉莉子同学"] }],
+      // 第1列：2-5
+      [{ id: "2-5-a", question: "喜欢什么？", options: ["自己寻找", "询问本人"] },
+       { id: "2-5-b", question: "喜欢什么？", options: ["自己寻找", "询问本人"] }],
+      // 第2列：3-3
+      [{ id: "3-3-a", question: "没问题吗？", options: ["自己坚持到最后", "寻求帮助"] },
+       { id: "3-3-b", question: "没问题吗？", options: ["自己坚持到最后", "寻求帮助"] }],
+      // 第3列：5-3 在意
+      [{ id: "5-3-1a", question: "在意？", options: ["冰咖啡", "冰茶"] },
+       { id: "5-3-1b", question: "在意？", options: ["冰咖啡", "冰茶"] }],
+      // 第4列：5-3 关于月望/联络
+      [{ id: "5-3-2a", question: "关于月望？", options: ["听取本人意见", "继续思考下去"] },
+       { id: "5-3-2b", question: "联络？", options: ["现在就联系", "之后再联系"] }],
+      // 第5列：5-4 浴衣
+      [{ id: "save1", question: "浴衣？(Save1)", options: ["惠凪", "月望"] },
+       { id: "save2", question: "浴衣？(Save2)", options: ["惠凪", "月望", "惠凪/月望(二周目)"] },
+       { id: "save3", question: "浴衣？(Save3)", options: ["隐杏珠", "莉莉子", "惠凪/月望(二周目)"] }],
+    ];
+
+    // 连接关系
+    const edges = [
+      { from: "1-5", fromOpt: 0, to: "2-5-a" },
+      { from: "1-5", fromOpt: 1, to: "2-5-b" },
+      { from: "2-5-a", fromOpt: 0, to: "3-3-a" },
+      { from: "2-5-a", fromOpt: 1, to: "3-3-b" },
+      { from: "2-5-b", fromOpt: 0, to: "3-3-a" },
+      { from: "2-5-b", fromOpt: 1, to: "3-3-b" },
+      { from: "3-3-a", fromOpt: 0, to: "5-3-1a" },
+      { from: "3-3-a", fromOpt: 1, to: "5-3-1b" },
+      { from: "3-3-b", fromOpt: 0, to: "5-3-1a" },
+      { from: "3-3-b", fromOpt: 1, to: "5-3-1b" },
+      { from: "5-3-1a", fromOpt: 0, to: "5-3-2a" },
+      { from: "5-3-1a", fromOpt: 1, to: "5-3-2b" },
+      { from: "5-3-1b", fromOpt: 0, to: "5-3-2a" },
+      { from: "5-3-1b", fromOpt: 1, to: "5-3-2b" },
+      { from: "5-3-2a", fromOpt: 0, to: "save1" },
+      { from: "5-3-2a", fromOpt: 1, to: "save2" },
+      { from: "5-3-2b", fromOpt: 0, to: "save2" },
+      { from: "5-3-2b", fromOpt: 1, to: "save3" },
+    ];
+
+    // 结局连线
+    const endingEdges = [
+      { from: "save1", fromOpt: 0, ending: "ending-nagi" },
+      { from: "save1", fromOpt: 1, ending: "ending-mochi" },
+      { from: "save2", fromOpt: 0, ending: "ending-nagi" },
+      { from: "save2", fromOpt: 1, ending: "ending-mochi" },
+      { from: "save2", fromOpt: 2, ending: "ending-miku" },
+      { from: "save3", fromOpt: 0, ending: "ending-anju" },
+      { from: "save3", fromOpt: 1, ending: "ending-ririko" },
+      { from: "save3", fromOpt: 2, ending: "ending-nanaka" },
+    ];
+
+    // 计算节点位置
+    const nodePos = {};
+    for (let col = 0; col < columns.length; col++) {
+      const nodes = columns[col];
+      const totalH = nodes.length * nodeH + (nodes.length - 1) * rowGap;
+      const startY = padY + (columns[0].length * nodeH + (columns[0].length - 1) * rowGap - totalH) / 2;
+      for (let row = 0; row < nodes.length; row++) {
+        nodePos[nodes[row].id] = {
+          x: padX + col * colGap,
+          y: startY + row * (nodeH + rowGap),
+        };
+      }
+    }
+
+    // 结局节点位置
+    const endingPos = {};
+    const endingList = ["ending-nagi", "ending-mochi", "ending-anju", "ending-ririko", "ending-miku", "ending-nanaka"];
+    const endingW = 100;
+    const endingH = 36;
+    const endingColX = padX + columns.length * colGap;
+    for (let i = 0; i < endingList.length; i++) {
+      endingPos[endingList[i]] = {
+        x: endingColX,
+        y: padY + i * (endingH + 20),
+      };
+    }
+
+    // 画布尺寸
+    const W = endingColX + endingW + padX;
+    const H = Math.max(
+      padY + endingList.length * (endingH + 20),
+      padY + columns[0].length * (nodeH + rowGap)
+    ) + padY;
+
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.scale(dpr, dpr);
+
+    // ==================== 路线匹配 ====================
+    // 为每个结局构建需要高亮的节点和边
+    function getRouteHighlight(endingId) {
+      const route = routes[endingId];
+      if (!route) return { nodes: new Set(), edges: new Set() };
+
+      const nodes = new Set();
+      const edgeSet = new Set();
+      const choices = route.choices;
+
+      // 根据路线选择确定经过的节点
+      // 惠凪/月望线：1-5选阳见 → 2-5-a → 3-3-a → 5-3-1a → 5-3-2a → save1/save2
+      // 隐杏珠/莉莉子/美玖/那优花线：1-5选莉莉子 → 2-5-b → 3-3-b → 5-3-1b → 5-3-2b → save3/save2
+
+      const isNagiMochi = (endingId === "ending-nagi" || endingId === "ending-mochi");
+
+      if (isNagiMochi) {
+        nodes.add("1-5"); nodes.add("2-5-a"); nodes.add("3-3-a");
+        nodes.add("5-3-1a"); nodes.add("5-3-2a"); nodes.add("save1");
+        edgeSet.add("1-5|0|2-5-a"); edgeSet.add("2-5-a|0|3-3-a");
+        edgeSet.add("3-3-a|0|5-3-1a"); edgeSet.add("5-3-1a|0|5-3-2a");
+        edgeSet.add("5-3-2a|0|save1");
+      } else {
+        nodes.add("1-5"); nodes.add("2-5-b"); nodes.add("3-3-b");
+        nodes.add("5-3-1b"); nodes.add("5-3-2b");
+        edgeSet.add("1-5|1|2-5-b"); edgeSet.add("2-5-b|1|3-3-b");
+        edgeSet.add("3-3-b|1|5-3-1b"); edgeSet.add("5-3-1b|1|5-3-2b");
+
+        if (endingId === "ending-anju" || endingId === "ending-ririko" || endingId === "ending-nanaka") {
+          nodes.add("save3");
+          edgeSet.add("5-3-2b|1|save3");
+        }
+        if (endingId === "ending-miku") {
+          nodes.add("save2");
+          edgeSet.add("5-3-2b|0|save2");
+        }
+      }
+
+      return { nodes, edges: edgeSet };
+    }
+
+    // ==================== 绘制函数 ====================
+    let hoveredEnding = null;
+
+    function draw(highlightEnding) {
+      ctx.clearRect( 0, 0, W, H);
+
+      const highlight = highlightEnding ? getRouteHighlight(highlightEnding) : null;
+
+      // 绘制节点间连线
+      for (const edge of edges) {
+        const from = nodePos[edge.from];
+        const to = nodePos[edge.to];
+        if (!from || !to) continue;
+
+        const edgeKey = `${edge.from}|${edge.fromOpt}|${edge.to}`;
+        const isHL = highlight && highlight.edges.has(edgeKey);
+
+        ctx.beginPath();
+        ctx.moveTo(from.x + nodeW, from.y + nodeH / 2);
+        const cpx = (from.x + nodeW + to.x) / 2;
+        ctx.bezierCurveTo(cpx, from.y + nodeH / 2, cpx, to.y + nodeH / 2, to.x, to.y + nodeH / 2);
+
+        if (highlight) {
+          ctx.strokeStyle = isHL ? "#00d4aa" : "rgba(255,255,255,0.05)";
+          ctx.lineWidth = isHL ? 2.5 : 1;
+        } else {
+          ctx.strokeStyle = "rgba(255,255,255,0.15)";
+          ctx.lineWidth = 1;
+        }
+        ctx.stroke();
+
+        // 边标签
+        if (!highlight || isHL) {
+          const node = columns.flat().find(n => n.id === edge.from);
+          if (node) {
+            const mx = cpx;
+            const my = (from.y + to.y) / 2 + nodeH / 2 - 6;
+            ctx.fillStyle = isHL ? "#00d4aa" : "rgba(255,255,255,0.3)";
+            ctx.font = `${isHL ? 11 : 10}px "Microsoft YaHei"`;
+            ctx.textAlign = "center";
+            ctx.fillText(node.options[edge.fromOpt], mx, my);
+          }
+        }
+      }
+
+      // 绘制结局连线
+      for (const edge of endingEdges) {
+        const from = nodePos[edge.from];
+        const to = endingPos[edge.ending];
+        if (!from || !to) continue;
+
+        const route = routes[edge.ending];
+        const isHL = highlightEnding === edge.ending;
+
+        ctx.beginPath();
+        ctx.moveTo(from.x + nodeW, from.y + nodeH / 2);
+        ctx.lineTo(to.x, to.y + endingH / 2);
+
+        if (highlight) {
+          ctx.strokeStyle = isHL ? route.color : "rgba(255,255,255,0.03)";
+          ctx.lineWidth = isHL ? 2.5 : 1;
+        } else {
+          ctx.strokeStyle = route.color + "44";
+          ctx.lineWidth = 1;
+        }
+        ctx.stroke();
+      }
+
+      // 绘制选择节点
+      for (const col of columns) {
+        for (const node of col) {
+          const p = nodePos[node.id];
+          const isHL = highlight && highlight.nodes.has(node.id);
+
+          ctx.beginPath();
+          ctx.roundRect(p.x, p.y, nodeW, nodeH, 8);
+          if (highlight) {
+            ctx.fillStyle = isHL ? "#1e3a5f" : "rgba(30,58,95,0.2)";
+            ctx.strokeStyle = isHL ? "#00d4aa" : "rgba(255,255,255,0.05)";
+          } else {
+            ctx.fillStyle = "#1e3a5f";
+            ctx.strokeStyle = "rgba(0,212,170,0.4)";
+          }
+          ctx.lineWidth = 2;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = highlight ? (isHL ? "#fff" : "rgba(255,255,255,0.15)") : "#fff";
+          ctx.font = "bold 12px 'Microsoft YaHei'";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(node.question, p.x + nodeW / 2, p.y + nodeH / 2);
+        }
+      }
+
+      // 绘制结局节点
+      for (const endingId of endingList) {
+        const route = routes[endingId];
+        const ep = endingPos[endingId];
+        const isHL = highlightEnding === endingId;
+        const isDimmed = highlight && highlightEnding !== endingId;
+
+        ctx.beginPath();
+        ctx.roundRect(ep.x, ep.y, endingW, endingH, 8);
+        if (isHL) {
+          ctx.fillStyle = route.color + "33";
+          ctx.strokeStyle = route.color;
+          ctx.lineWidth = 3;
+        } else if (isDimmed) {
+          ctx.fillStyle = "rgba(255,255,255,0.03)";
+          ctx.strokeStyle = "rgba(255,255,255,0.05)";
+          ctx.lineWidth = 1;
+        } else {
+          ctx.fillStyle = route.color + "15";
+          ctx.strokeStyle = route.color + "66";
+          ctx.lineWidth = 2;
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isDimmed ? "rgba(255,255,255,0.15)" : (isHL ? "#fff" : route.color);
+        ctx.font = `${isHL ? "bold " : ""}13px "Microsoft YaHei"`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const label = route.character + (route.isNG ? "(二周目)" : "");
+        ctx.fillText(label, ep.x + endingW / 2, ep.y + endingH / 2);
+      }
+    }
+
+    // roundRect 兼容性
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+        if (typeof r === "number") r = [r, r, r, r];
+        this.moveTo(x + r[0], y);
+        this.lineTo(x + w - r[1], y);
+        this.quadraticCurveTo(x + w, y, x + w, y + r[1]);
+        this.lineTo(x + w, y + h - r[2]);
+        this.quadraticCurveTo(x + w, y + h, x + w - r[2], y + h);
+        this.lineTo(x + r[3], y + h);
+        this.quadraticCurveTo(x, y + h, x, y + h - r[3]);
+        this.lineTo(x, y + r[0]);
+        this.quadraticCurveTo(x, y, x + r[0], y);
+        this.closePath();
+      };
+    }
+
+    // ==================== 交互 ====================
+    canvas.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      let found = null;
+      for (const endingId of endingList) {
+        const ep = endingPos[endingId];
+        if (mx >= ep.x && mx <= ep.x + endingW && my >= ep.y && my <= ep.y + endingH) {
+          found = endingId;
+          break;
+        }
+      }
+
+      if (found !== hoveredEnding) {
+        hoveredEnding = found;
+        draw(found);
+
+        const info = document.getElementById("info");
+        if (found) {
+          const route = routes[found];
+          info.textContent = `${route.character} — ${route.choices.length}步选择：${route.choices.join(" → ")}`;
+          info.style.color = route.color;
+        } else {
+          info.textContent = "";
+        }
+        canvas.style.cursor = found ? "pointer" : "default";
+      }
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      hoveredEnding = null;
+      draw(null);
+      document.getElementById("info").textContent = "";
+      canvas.style.cursor = "default";
+    });
+
+    draw(null);
+  </script>
+</body>
+</html>
