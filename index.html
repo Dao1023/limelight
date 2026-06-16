@@ -130,21 +130,24 @@
       }
     }
 
-    // 结局坐标
+    // 结局坐标 - 垂直居中对齐
     const endingX = PAD + layers.length * COL_GAP;
     const endingList = Object.keys(routes);
     const ENDING_W = 110;
     const ENDING_H = 36;
+    const endingGap = 14;
+    const endingsTotalH = endingList.length * ENDING_H + (endingList.length - 1) * endingGap;
+    const endingStartY = (totalH - endingsTotalH) / 2 + PAD;
     const endingPos = {};
     for (let i = 0; i < endingList.length; i++) {
       endingPos[endingList[i]] = {
         x: endingX,
-        y: PAD + i * (ENDING_H + 16),
+        y: endingStartY + i * (ENDING_H + endingGap),
       };
     }
 
     const svgW = endingX + ENDING_W + PAD;
-    const svgH = Math.max(totalH, endingList.length * (ENDING_H + 16) + PAD) + PAD;
+    const svgH = totalH + PAD * 2;
 
     // ==================== SVG 渲染 ====================
     const svg = document.getElementById("tree");
