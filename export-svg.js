@@ -1,4 +1,4 @@
-// 导出决策树 SVG 静态文件，用于 README 预览
+// 导出决策树 SVG（带循环高亮动画），用于 README 预览
 
 const fs = require("fs");
 
@@ -38,10 +38,40 @@ const endingLinks = [
   { from: "save3", opt: 0, ending: "ending-anju"   },
   { from: "save3", opt: 1, ending: "ending-ririko" },
   { from: "save3", opt: 2, ending: "ending-nanaka" },
-  { from: "save1", opt: -1, ending: "ending-normal" },
-  { from: "save2", opt: -1, ending: "ending-normal" },
-  { from: "save3", opt: -1, ending: "ending-normal" },
 ];
+
+// ==================== 路线高亮定义（与 index.html 一致）====================
+function getRouteHL(endingId) {
+  const nodes = new Set();
+  const edges = new Set();
+  const endingEdges = new Set(); // endingLinks 的索引
+
+  const isGroup1 = (endingId === "ending-nagi" || endingId === "ending-mochi");
+
+  if (isGroup1) {
+    ["1-5", "2-5-a", "3-3-a", "5-3-1a", "5-3-2a", "save1", "save2"].forEach(n => nodes.add(n));
+    ["1-5|0|2-5-a", "2-5-a|0|3-3-a", "3-3-a|0|5-3-1a", "5-3-1a|0|5-3-2a",
+     "5-3-2a|0|save1", "5-3-2a|1|save2"].forEach(e => edges.add(e));
+  } else {
+    ["1-5", "2-5-b", "3-3-b", "5-3-1b", "5-3-2b"].forEach(n => nodes.add(n));
+    ["1-5|1|2-5-b", "2-5-b|1|3-3-b", "3-3-b|1|5-3-1b", "5-3-1b|1|5-3-2b",
+     "5-3-2b|1|save3"].forEach(e => edges.add(e));
+    if (endingId === "ending-miku") {
+      nodes.add("save2");
+      edges.add("5-3-2b|0|save2");
+    } else {
+      nodes.add("save3");
+      edges.add("5-3-2b|1|save3");
+    }
+  }
+
+  // 找到该结局的 endingLink 索引
+  endingLinks.forEach((link, i) => {
+    if (link.ending === endingId) endingEdges.add(i);
+  });
+
+  return { nodes, edges, endingEdges };
+}
 
 // ==================== 布局计算 ====================
 const NODE_W = 130, NODE_H = 44, COL_GAP = 170, ROW_GAP = 56, PAD = 40;
@@ -78,50 +108,124 @@ for (let i = 0; i < endingList.length; i++) {
 }
 
 // ==================== 生成 SVG ====================
+// 动画路线（6条角色路线，跳过 Normal End）
+const animRoutes = ["ending-nagi", "ending-mochi", "ending-anju", "ending-ririko", "ending-miku", "ending-nanaka"];
+const DURATION = 18; // 总循环 18 秒，每条路线 3 秒
+
 let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="font-family: 'Microsoft YaHei', sans-serif;">\n`;
+
+// CSS 动画
+svg += `<style>\n`;
+svg += `  text { dominant-baseline: middle; }\n`;
+for (let r = 0; r < animRoutes.length; r++) {
+  const startPct = (r / animRoutes.length * 100).toFixed(2);
+  const endPct = ((r + 1) / animRoutes.length * 100).toFixed(2);
+  const fade = 1.5; // 淡入淡出占比
+  const fadeInEnd = (parseFloat(startPct) + fade).toFixed(2);
+  const fadeOutStart = (parseFloat(endPct) - fade).toFixed(2);
+  svg += `  .hl-${r} { animation: hl-${r} ${DURATION}s infinite; opacity: 0; }\n`;
+  svg += `  @keyframes hl-${r} {\n`;
+  svg += `    ${startPct}%, ${fadeInEnd}% { opacity: 0; }\n`;
+  svg += `    ${fadeInEnd}%, ${fadeOutStart}% { opacity: 1; }\n`;
+  svg += `    ${fadeOutStart}%, ${endPct}% { opacity: 0; }\n`;
+  svg += `    ${endPct}%, 100% { opacity: 0; }\n`;
+  svg += `  }\n`;
+}
+svg += `  @media (prefers-reduced-motion: reduce) {\n`;
+for (let r = 0; r < animRoutes.length; r++) {
+  svg += `    .hl-${r} { animation: none; opacity: 0; }\n`;
+}
+svg += `    .hl-0 { opacity: 1; }\n`;
+svg += `  }\n`;
+svg += `</style>\n`;
 
 // 背景
 svg += `  <rect width="${svgW}" height="${svgH}" fill="#fff"/>\n`;
 
-// 树连线
+// ===== 底层：灰色树连线 =====
 for (const node of tree) {
   const from = pos[node.id];
   for (let i = 0; i < node.next.length; i++) {
     const to = pos[node.next[i]];
     if (!to) continue;
     const cpx = (from.x + NODE_W + to.x) / 2;
-    svg += `  <path d="M${from.x + NODE_W} ${from.y + NODE_H/2} C${cpx} ${from.y + NODE_H/2} ${cpx} ${to.y + NODE_H/2} ${to.x} ${to.y + NODE_H/2}" fill="none" stroke="#d1d5db" stroke-width="1.5"/>\n`;
-    svg += `  <text x="${cpx}" y="${(from.y + to.y)/2 + NODE_H/2 - 6}" text-anchor="middle" fill="#9ca3af" font-size="10">${node.opts[i]}</text>\n`;
+    svg += `  <path d="M${from.x + NODE_W} ${from.y + NODE_H/2} C${cpx} ${from.y + NODE_H/2} ${cpx} ${to.y + NODE_H/2} ${to.x} ${to.y + NODE_H/2}" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>\n`;
   }
 }
 
-// 结局连线
+// ===== 底层：淡结局连线 =====
 for (const link of endingLinks) {
   const from = pos[link.from];
   const to = endingPos[link.ending];
   const route = routes[link.ending];
-  svg += `  <line x1="${from.x + NODE_W}" y1="${from.y + NODE_H/2}" x2="${to.x}" y2="${to.y + ENDING_H/2}" stroke="${route.color}30" stroke-width="1.5"/>\n`;
-  const fromNode = tree.find(n => n.id === link.from);
-  const label = link.opt === -1 ? "（乱选）" : fromNode.opts[link.opt];
-  svg += `  <text x="${(from.x + NODE_W + to.x)/2}" y="${(from.y + to.y)/2 + NODE_H/2 - 4}" text-anchor="middle" fill="#9ca3af" font-size="10">${label}</text>\n`;
+  svg += `  <line x1="${from.x + NODE_W}" y1="${from.y + NODE_H/2}" x2="${to.x}" y2="${to.y + ENDING_H/2}" stroke="${route.color}20" stroke-width="1.5"/>\n`;
 }
 
-// 选择节点
+// ===== 底层：选择节点 =====
 for (const node of tree) {
   const p = pos[node.id];
-  svg += `  <rect x="${p.x}" y="${p.y}" width="${NODE_W}" height="${NODE_H}" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>\n`;
-  svg += `  <text x="${p.x + NODE_W/2}" y="${p.y + NODE_H/2 + 1}" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">${node.q}</text>\n`;
+  svg += `  <rect x="${p.x}" y="${p.y}" width="${NODE_W}" height="${NODE_H}" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>\n`;
+  svg += `  <text x="${p.x + NODE_W/2}" y="${p.y + NODE_H/2 + 1}" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">${node.q}</text>\n`;
 }
 
-// 结局节点
+// ===== 底层：结局节点（灰色） =====
 for (const endingId of endingList) {
-  const route = routes[endingId];
   const p = endingPos[endingId];
-  svg += `  <rect x="${p.x}" y="${p.y}" width="${ENDING_W}" height="${ENDING_H}" rx="8" fill="#fff" stroke="${route.color}" stroke-width="2"/>\n`;
-  svg += `  <text x="${p.x + ENDING_W/2}" y="${p.y + ENDING_H/2 + 1}" text-anchor="middle" dominant-baseline="middle" fill="${route.color}" font-size="13" font-weight="bold">${route.character}${route.isNG ? "(二周目)" : ""}</text>\n`;
+  svg += `  <rect x="${p.x}" y="${p.y}" width="${ENDING_W}" height="${ENDING_H}" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>\n`;
+  const route = routes[endingId];
+  svg += `  <text x="${p.x + ENDING_W/2}" y="${p.y + ENDING_H/2 + 1}" text-anchor="middle" fill="#d1d5db" font-size="13" font-weight="bold">${route.character}${route.isNG ? "(二周目)" : ""}</text>\n`;
+}
+
+// ===== 高亮覆盖层：每条路线一组 =====
+for (let r = 0; r < animRoutes.length; r++) {
+  const endingId = animRoutes[r];
+  const route = routes[endingId];
+  const hl = getRouteHL(endingId);
+
+  svg += `  <g class="hl-${r}">\n`;
+
+  // 高亮树连线
+  for (const node of tree) {
+    const from = pos[node.id];
+    for (let i = 0; i < node.next.length; i++) {
+      const toId = node.next[i];
+      const key = `${node.id}|${i}|${toId}`;
+      if (!hl.edges.has(key)) continue;
+      const to = pos[toId];
+      const cpx = (from.x + NODE_W + to.x) / 2;
+      svg += `    <path d="M${from.x + NODE_W} ${from.y + NODE_H/2} C${cpx} ${from.y + NODE_H/2} ${cpx} ${to.y + NODE_H/2} ${to.x} ${to.y + NODE_H/2}" fill="none" stroke="#10b981" stroke-width="2.5"/>\n`;
+      svg += `    <text x="${cpx}" y="${(from.y + to.y)/2 + NODE_H/2 - 6}" text-anchor="middle" fill="#059669" font-size="10">${node.opts[i]}</text>\n`;
+    }
+  }
+
+  // 高亮结局连线
+  hl.endingEdges.forEach(i => {
+    const link = endingLinks[i];
+    const from = pos[link.from];
+    const to = endingPos[link.ending];
+    svg += `    <line x1="${from.x + NODE_W}" y1="${from.y + NODE_H/2}" x2="${to.x}" y2="${to.y + ENDING_H/2}" stroke="${route.color}" stroke-width="2.5"/>\n`;
+    const fromNode = tree.find(n => n.id === link.from);
+    const label = link.opt === -1 ? "（乱选）" : fromNode.opts[link.opt];
+    svg += `    <text x="${(from.x + NODE_W + to.x)/2}" y="${(from.y + to.y)/2 + NODE_H/2 - 4}" text-anchor="middle" fill="${route.color}" font-size="10">${label}</text>\n`;
+  });
+
+  // 高亮节点
+  for (const node of tree) {
+    if (!hl.nodes.has(node.id)) continue;
+    const p = pos[node.id];
+    svg += `    <rect x="${p.x}" y="${p.y}" width="${NODE_W}" height="${NODE_H}" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>\n`;
+    svg += `    <text x="${p.x + NODE_W/2}" y="${p.y + NODE_H/2 + 1}" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">${node.q}</text>\n`;
+  }
+
+  // 高亮结局节点
+  const ep = endingPos[endingId];
+  svg += `    <rect x="${ep.x}" y="${ep.y}" width="${ENDING_W}" height="${ENDING_H}" rx="8" fill="${route.color}" stroke="${route.color}" stroke-width="2"/>\n`;
+  svg += `    <text x="${ep.x + ENDING_W/2}" y="${ep.y + ENDING_H/2 + 1}" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">${route.character}${route.isNG ? "(二周目)" : ""}</text>\n`;
+
+  svg += `  </g>\n`;
 }
 
 svg += `</svg>`;
 
 fs.writeFileSync("tree.svg", svg, "utf-8");
-console.log(`已导出 tree.svg (${svgW}×${svgH})`);
+console.log(`已导出 tree.svg (${svgW}×${svgH})，含 ${animRoutes.length} 条路线循环动画`);

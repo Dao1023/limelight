@@ -1,99 +1,303 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1210" height="416" viewBox="0 0 1210 416" style="font-family: 'Microsoft YaHei', sans-serif;">
+<style>
+  text { dominant-baseline: middle; }
+  .hl-0 { animation: hl-0 18s infinite; opacity: 0; }
+  @keyframes hl-0 {
+    0.00%, 1.50% { opacity: 0; }
+    1.50%, 15.17% { opacity: 1; }
+    15.17%, 16.67% { opacity: 0; }
+    16.67%, 100% { opacity: 0; }
+  }
+  .hl-1 { animation: hl-1 18s infinite; opacity: 0; }
+  @keyframes hl-1 {
+    16.67%, 18.17% { opacity: 0; }
+    18.17%, 31.83% { opacity: 1; }
+    31.83%, 33.33% { opacity: 0; }
+    33.33%, 100% { opacity: 0; }
+  }
+  .hl-2 { animation: hl-2 18s infinite; opacity: 0; }
+  @keyframes hl-2 {
+    33.33%, 34.83% { opacity: 0; }
+    34.83%, 48.50% { opacity: 1; }
+    48.50%, 50.00% { opacity: 0; }
+    50.00%, 100% { opacity: 0; }
+  }
+  .hl-3 { animation: hl-3 18s infinite; opacity: 0; }
+  @keyframes hl-3 {
+    50.00%, 51.50% { opacity: 0; }
+    51.50%, 65.17% { opacity: 1; }
+    65.17%, 66.67% { opacity: 0; }
+    66.67%, 100% { opacity: 0; }
+  }
+  .hl-4 { animation: hl-4 18s infinite; opacity: 0; }
+  @keyframes hl-4 {
+    66.67%, 68.17% { opacity: 0; }
+    68.17%, 81.83% { opacity: 1; }
+    81.83%, 83.33% { opacity: 0; }
+    83.33%, 100% { opacity: 0; }
+  }
+  .hl-5 { animation: hl-5 18s infinite; opacity: 0; }
+  @keyframes hl-5 {
+    83.33%, 84.83% { opacity: 0; }
+    84.83%, 98.50% { opacity: 1; }
+    98.50%, 100.00% { opacity: 0; }
+    100.00%, 100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-0 { animation: none; opacity: 0; }
+    .hl-1 { animation: none; opacity: 0; }
+    .hl-2 { animation: none; opacity: 0; }
+    .hl-3 { animation: none; opacity: 0; }
+    .hl-4 { animation: none; opacity: 0; }
+    .hl-5 { animation: none; opacity: 0; }
+    .hl-0 { opacity: 1; }
+  }
+</style>
   <rect width="1210" height="416" fill="#fff"/>
-  <path d="M170 208 C190 208 190 158 210 158" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="190" y="177" text-anchor="middle" fill="#9ca3af" font-size="10">阳见同学</text>
-  <path d="M170 208 C190 208 190 258 210 258" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="190" y="227" text-anchor="middle" fill="#9ca3af" font-size="10">莉莉子同学</text>
-  <path d="M340 158 C360 158 360 158 380 158" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="360" y="152" text-anchor="middle" fill="#9ca3af" font-size="10">自己寻找</text>
-  <path d="M340 158 C360 158 360 258 380 258" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="360" y="202" text-anchor="middle" fill="#9ca3af" font-size="10">询问本人</text>
-  <path d="M340 258 C360 258 360 158 380 158" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="360" y="202" text-anchor="middle" fill="#9ca3af" font-size="10">自己寻找</text>
-  <path d="M340 258 C360 258 360 258 380 258" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="360" y="252" text-anchor="middle" fill="#9ca3af" font-size="10">询问本人</text>
-  <path d="M510 158 C530 158 530 158 550 158" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="530" y="152" text-anchor="middle" fill="#9ca3af" font-size="10">自己坚持</text>
-  <path d="M510 158 C530 158 530 258 550 258" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="530" y="202" text-anchor="middle" fill="#9ca3af" font-size="10">寻求帮助</text>
-  <path d="M510 258 C530 258 530 158 550 158" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="530" y="202" text-anchor="middle" fill="#9ca3af" font-size="10">自己坚持</text>
-  <path d="M510 258 C530 258 530 258 550 258" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="530" y="252" text-anchor="middle" fill="#9ca3af" font-size="10">寻求帮助</text>
-  <path d="M680 158 C700 158 700 158 720 158" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="700" y="152" text-anchor="middle" fill="#9ca3af" font-size="10">冰咖啡</text>
-  <path d="M680 158 C700 158 700 258 720 258" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="700" y="202" text-anchor="middle" fill="#9ca3af" font-size="10">冰茶</text>
-  <path d="M680 258 C700 258 700 158 720 158" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="700" y="202" text-anchor="middle" fill="#9ca3af" font-size="10">冰咖啡</text>
-  <path d="M680 258 C700 258 700 258 720 258" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="700" y="252" text-anchor="middle" fill="#9ca3af" font-size="10">冰茶</text>
-  <path d="M850 158 C870 158 870 108 890 108" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="870" y="127" text-anchor="middle" fill="#9ca3af" font-size="10">听取意见</text>
-  <path d="M850 158 C870 158 870 208 890 208" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="870" y="177" text-anchor="middle" fill="#9ca3af" font-size="10">继续思考</text>
-  <path d="M850 258 C870 258 870 208 890 208" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="870" y="227" text-anchor="middle" fill="#9ca3af" font-size="10">现在联系</text>
-  <path d="M850 258 C870 258 870 308 890 308" fill="none" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="870" y="277" text-anchor="middle" fill="#9ca3af" font-size="10">之后联系</text>
-  <line x1="1020" y1="108" x2="1060" y2="58" stroke="#e11d4830" stroke-width="1.5"/>
-  <text x="1040" y="81" text-anchor="middle" fill="#9ca3af" font-size="10">惠凪</text>
-  <line x1="1020" y1="108" x2="1060" y2="108" stroke="#ca8a0430" stroke-width="1.5"/>
-  <text x="1040" y="106" text-anchor="middle" fill="#9ca3af" font-size="10">月望</text>
-  <line x1="1020" y1="208" x2="1060" y2="58" stroke="#e11d4830" stroke-width="1.5"/>
-  <text x="1040" y="131" text-anchor="middle" fill="#9ca3af" font-size="10">惠凪</text>
-  <line x1="1020" y1="208" x2="1060" y2="108" stroke="#ca8a0430" stroke-width="1.5"/>
-  <text x="1040" y="156" text-anchor="middle" fill="#9ca3af" font-size="10">月望</text>
-  <line x1="1020" y1="208" x2="1060" y2="258" stroke="#9333ea30" stroke-width="1.5"/>
-  <text x="1040" y="231" text-anchor="middle" fill="#9ca3af" font-size="10">惠凪/月望</text>
-  <line x1="1020" y1="308" x2="1060" y2="158" stroke="#16a34a30" stroke-width="1.5"/>
-  <text x="1040" y="231" text-anchor="middle" fill="#9ca3af" font-size="10">隐杏珠</text>
-  <line x1="1020" y1="308" x2="1060" y2="208" stroke="#2563eb30" stroke-width="1.5"/>
-  <text x="1040" y="256" text-anchor="middle" fill="#9ca3af" font-size="10">莉莉子</text>
-  <line x1="1020" y1="308" x2="1060" y2="308" stroke="#ea580c30" stroke-width="1.5"/>
-  <text x="1040" y="306" text-anchor="middle" fill="#9ca3af" font-size="10">惠凪/月望</text>
-  <line x1="1020" y1="108" x2="1060" y2="358" stroke="#6b728030" stroke-width="1.5"/>
-  <text x="1040" y="231" text-anchor="middle" fill="#9ca3af" font-size="10">（乱选）</text>
-  <line x1="1020" y1="208" x2="1060" y2="358" stroke="#6b728030" stroke-width="1.5"/>
-  <text x="1040" y="281" text-anchor="middle" fill="#9ca3af" font-size="10">（乱选）</text>
-  <line x1="1020" y1="308" x2="1060" y2="358" stroke="#6b728030" stroke-width="1.5"/>
-  <text x="1040" y="331" text-anchor="middle" fill="#9ca3af" font-size="10">（乱选）</text>
-  <rect x="40" y="186" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="105" y="209" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">告诉谁？</text>
-  <rect x="210" y="136" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="275" y="159" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">喜欢什么？</text>
-  <rect x="210" y="236" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="275" y="259" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">喜欢什么？</text>
-  <rect x="380" y="136" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="445" y="159" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">没问题吗？</text>
-  <rect x="380" y="236" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="445" y="259" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">没问题吗？</text>
-  <rect x="550" y="136" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="615" y="159" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">在意？</text>
-  <rect x="550" y="236" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="615" y="259" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">在意？</text>
-  <rect x="720" y="136" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="785" y="159" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">关于月望？</text>
-  <rect x="720" y="236" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="785" y="259" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">联络？</text>
-  <rect x="890" y="86" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="955" y="109" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">浴衣？(Save1)</text>
-  <rect x="890" y="186" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="955" y="209" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">浴衣？(Save2)</text>
-  <rect x="890" y="286" width="130" height="44" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-  <text x="955" y="309" text-anchor="middle" dominant-baseline="middle" fill="#374151" font-size="12" font-weight="bold">浴衣？(Save3)</text>
-  <rect x="1060" y="40" width="110" height="36" rx="8" fill="#fff" stroke="#e11d48" stroke-width="2"/>
-  <text x="1115" y="59" text-anchor="middle" dominant-baseline="middle" fill="#e11d48" font-size="13" font-weight="bold">阳见惠凪</text>
-  <rect x="1060" y="90" width="110" height="36" rx="8" fill="#fff" stroke="#ca8a04" stroke-width="2"/>
-  <text x="1115" y="109" text-anchor="middle" dominant-baseline="middle" fill="#ca8a04" font-size="13" font-weight="bold">岛越月望</text>
-  <rect x="1060" y="140" width="110" height="36" rx="8" fill="#fff" stroke="#16a34a" stroke-width="2"/>
-  <text x="1115" y="159" text-anchor="middle" dominant-baseline="middle" fill="#16a34a" font-size="13" font-weight="bold">隐杏珠</text>
-  <rect x="1060" y="190" width="110" height="36" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/>
-  <text x="1115" y="209" text-anchor="middle" dominant-baseline="middle" fill="#2563eb" font-size="13" font-weight="bold">二见原莉莉子</text>
-  <rect x="1060" y="240" width="110" height="36" rx="8" fill="#fff" stroke="#9333ea" stroke-width="2"/>
-  <text x="1115" y="259" text-anchor="middle" dominant-baseline="middle" fill="#9333ea" font-size="13" font-weight="bold">砾川美玖(二周目)</text>
-  <rect x="1060" y="290" width="110" height="36" rx="8" fill="#fff" stroke="#ea580c" stroke-width="2"/>
-  <text x="1115" y="309" text-anchor="middle" dominant-baseline="middle" fill="#ea580c" font-size="13" font-weight="bold">茶园那优花(二周目)</text>
-  <rect x="1060" y="340" width="110" height="36" rx="8" fill="#fff" stroke="#6b7280" stroke-width="2"/>
-  <text x="1115" y="359" text-anchor="middle" dominant-baseline="middle" fill="#6b7280" font-size="13" font-weight="bold">Normal End</text>
+  <path d="M170 208 C190 208 190 158 210 158" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M170 208 C190 208 190 258 210 258" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M340 158 C360 158 360 158 380 158" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M340 158 C360 158 360 258 380 258" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M340 258 C360 258 360 158 380 158" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M340 258 C360 258 360 258 380 258" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M510 158 C530 158 530 158 550 158" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M510 158 C530 158 530 258 550 258" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M510 258 C530 258 530 158 550 158" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M510 258 C530 258 530 258 550 258" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M680 158 C700 158 700 158 720 158" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M680 158 C700 158 700 258 720 258" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M680 258 C700 258 700 158 720 158" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M680 258 C700 258 700 258 720 258" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M850 158 C870 158 870 108 890 108" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M850 158 C870 158 870 208 890 208" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M850 258 C870 258 870 208 890 208" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M850 258 C870 258 870 308 890 308" fill="none" stroke="#e5e7eb" stroke-width="1.5"/>
+  <line x1="1020" y1="108" x2="1060" y2="58" stroke="#e11d4820" stroke-width="1.5"/>
+  <line x1="1020" y1="108" x2="1060" y2="108" stroke="#ca8a0420" stroke-width="1.5"/>
+  <line x1="1020" y1="208" x2="1060" y2="58" stroke="#e11d4820" stroke-width="1.5"/>
+  <line x1="1020" y1="208" x2="1060" y2="108" stroke="#ca8a0420" stroke-width="1.5"/>
+  <line x1="1020" y1="208" x2="1060" y2="258" stroke="#9333ea20" stroke-width="1.5"/>
+  <line x1="1020" y1="308" x2="1060" y2="158" stroke="#16a34a20" stroke-width="1.5"/>
+  <line x1="1020" y1="308" x2="1060" y2="208" stroke="#2563eb20" stroke-width="1.5"/>
+  <line x1="1020" y1="308" x2="1060" y2="308" stroke="#ea580c20" stroke-width="1.5"/>
+  <rect x="40" y="186" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="105" y="209" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">告诉谁？</text>
+  <rect x="210" y="136" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="275" y="159" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">喜欢什么？</text>
+  <rect x="210" y="236" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="275" y="259" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">喜欢什么？</text>
+  <rect x="380" y="136" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="445" y="159" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">没问题吗？</text>
+  <rect x="380" y="236" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="445" y="259" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">没问题吗？</text>
+  <rect x="550" y="136" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="615" y="159" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">在意？</text>
+  <rect x="550" y="236" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="615" y="259" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">在意？</text>
+  <rect x="720" y="136" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="785" y="159" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">关于月望？</text>
+  <rect x="720" y="236" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="785" y="259" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">联络？</text>
+  <rect x="890" y="86" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="955" y="109" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">浴衣？(Save1)</text>
+  <rect x="890" y="186" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="955" y="209" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">浴衣？(Save2)</text>
+  <rect x="890" y="286" width="130" height="44" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="955" y="309" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="bold">浴衣？(Save3)</text>
+  <rect x="1060" y="40" width="110" height="36" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="1115" y="59" text-anchor="middle" fill="#d1d5db" font-size="13" font-weight="bold">阳见惠凪</text>
+  <rect x="1060" y="90" width="110" height="36" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="1115" y="109" text-anchor="middle" fill="#d1d5db" font-size="13" font-weight="bold">岛越月望</text>
+  <rect x="1060" y="140" width="110" height="36" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="1115" y="159" text-anchor="middle" fill="#d1d5db" font-size="13" font-weight="bold">隐杏珠</text>
+  <rect x="1060" y="190" width="110" height="36" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="1115" y="209" text-anchor="middle" fill="#d1d5db" font-size="13" font-weight="bold">二见原莉莉子</text>
+  <rect x="1060" y="240" width="110" height="36" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="1115" y="259" text-anchor="middle" fill="#d1d5db" font-size="13" font-weight="bold">砾川美玖(二周目)</text>
+  <rect x="1060" y="290" width="110" height="36" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="1115" y="309" text-anchor="middle" fill="#d1d5db" font-size="13" font-weight="bold">茶园那优花(二周目)</text>
+  <rect x="1060" y="340" width="110" height="36" rx="8" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="1115" y="359" text-anchor="middle" fill="#d1d5db" font-size="13" font-weight="bold">Normal End</text>
+  <g class="hl-0">
+    <path d="M170 208 C190 208 190 158 210 158" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="190" y="177" text-anchor="middle" fill="#059669" font-size="10">阳见同学</text>
+    <path d="M340 158 C360 158 360 158 380 158" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="360" y="152" text-anchor="middle" fill="#059669" font-size="10">自己寻找</text>
+    <path d="M510 158 C530 158 530 158 550 158" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="530" y="152" text-anchor="middle" fill="#059669" font-size="10">自己坚持</text>
+    <path d="M680 158 C700 158 700 158 720 158" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="700" y="152" text-anchor="middle" fill="#059669" font-size="10">冰咖啡</text>
+    <path d="M850 158 C870 158 870 108 890 108" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="127" text-anchor="middle" fill="#059669" font-size="10">听取意见</text>
+    <path d="M850 158 C870 158 870 208 890 208" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="177" text-anchor="middle" fill="#059669" font-size="10">继续思考</text>
+    <line x1="1020" y1="108" x2="1060" y2="58" stroke="#e11d48" stroke-width="2.5"/>
+    <text x="1040" y="81" text-anchor="middle" fill="#e11d48" font-size="10">惠凪</text>
+    <line x1="1020" y1="208" x2="1060" y2="58" stroke="#e11d48" stroke-width="2.5"/>
+    <text x="1040" y="131" text-anchor="middle" fill="#e11d48" font-size="10">惠凪</text>
+    <rect x="40" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="105" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">告诉谁？</text>
+    <rect x="210" y="136" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="275" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">喜欢什么？</text>
+    <rect x="380" y="136" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="445" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">没问题吗？</text>
+    <rect x="550" y="136" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="615" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">在意？</text>
+    <rect x="720" y="136" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="785" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">关于月望？</text>
+    <rect x="890" y="86" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="955" y="109" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">浴衣？(Save1)</text>
+    <rect x="890" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="955" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">浴衣？(Save2)</text>
+    <rect x="1060" y="40" width="110" height="36" rx="8" fill="#e11d48" stroke="#e11d48" stroke-width="2"/>
+    <text x="1115" y="59" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">阳见惠凪</text>
+  </g>
+  <g class="hl-1">
+    <path d="M170 208 C190 208 190 158 210 158" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="190" y="177" text-anchor="middle" fill="#059669" font-size="10">阳见同学</text>
+    <path d="M340 158 C360 158 360 158 380 158" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="360" y="152" text-anchor="middle" fill="#059669" font-size="10">自己寻找</text>
+    <path d="M510 158 C530 158 530 158 550 158" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="530" y="152" text-anchor="middle" fill="#059669" font-size="10">自己坚持</text>
+    <path d="M680 158 C700 158 700 158 720 158" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="700" y="152" text-anchor="middle" fill="#059669" font-size="10">冰咖啡</text>
+    <path d="M850 158 C870 158 870 108 890 108" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="127" text-anchor="middle" fill="#059669" font-size="10">听取意见</text>
+    <path d="M850 158 C870 158 870 208 890 208" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="177" text-anchor="middle" fill="#059669" font-size="10">继续思考</text>
+    <line x1="1020" y1="108" x2="1060" y2="108" stroke="#ca8a04" stroke-width="2.5"/>
+    <text x="1040" y="106" text-anchor="middle" fill="#ca8a04" font-size="10">月望</text>
+    <line x1="1020" y1="208" x2="1060" y2="108" stroke="#ca8a04" stroke-width="2.5"/>
+    <text x="1040" y="156" text-anchor="middle" fill="#ca8a04" font-size="10">月望</text>
+    <rect x="40" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="105" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">告诉谁？</text>
+    <rect x="210" y="136" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="275" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">喜欢什么？</text>
+    <rect x="380" y="136" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="445" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">没问题吗？</text>
+    <rect x="550" y="136" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="615" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">在意？</text>
+    <rect x="720" y="136" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="785" y="159" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">关于月望？</text>
+    <rect x="890" y="86" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="955" y="109" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">浴衣？(Save1)</text>
+    <rect x="890" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="955" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">浴衣？(Save2)</text>
+    <rect x="1060" y="90" width="110" height="36" rx="8" fill="#ca8a04" stroke="#ca8a04" stroke-width="2"/>
+    <text x="1115" y="109" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">岛越月望</text>
+  </g>
+  <g class="hl-2">
+    <path d="M170 208 C190 208 190 258 210 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="190" y="227" text-anchor="middle" fill="#059669" font-size="10">莉莉子同学</text>
+    <path d="M340 258 C360 258 360 258 380 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="360" y="252" text-anchor="middle" fill="#059669" font-size="10">询问本人</text>
+    <path d="M510 258 C530 258 530 258 550 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="530" y="252" text-anchor="middle" fill="#059669" font-size="10">寻求帮助</text>
+    <path d="M680 258 C700 258 700 258 720 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="700" y="252" text-anchor="middle" fill="#059669" font-size="10">冰茶</text>
+    <path d="M850 258 C870 258 870 308 890 308" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="277" text-anchor="middle" fill="#059669" font-size="10">之后联系</text>
+    <line x1="1020" y1="308" x2="1060" y2="158" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="1040" y="231" text-anchor="middle" fill="#16a34a" font-size="10">隐杏珠</text>
+    <rect x="40" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="105" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">告诉谁？</text>
+    <rect x="210" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="275" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">喜欢什么？</text>
+    <rect x="380" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="445" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">没问题吗？</text>
+    <rect x="550" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="615" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">在意？</text>
+    <rect x="720" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="785" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">联络？</text>
+    <rect x="890" y="286" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="955" y="309" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">浴衣？(Save3)</text>
+    <rect x="1060" y="140" width="110" height="36" rx="8" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+    <text x="1115" y="159" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">隐杏珠</text>
+  </g>
+  <g class="hl-3">
+    <path d="M170 208 C190 208 190 258 210 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="190" y="227" text-anchor="middle" fill="#059669" font-size="10">莉莉子同学</text>
+    <path d="M340 258 C360 258 360 258 380 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="360" y="252" text-anchor="middle" fill="#059669" font-size="10">询问本人</text>
+    <path d="M510 258 C530 258 530 258 550 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="530" y="252" text-anchor="middle" fill="#059669" font-size="10">寻求帮助</text>
+    <path d="M680 258 C700 258 700 258 720 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="700" y="252" text-anchor="middle" fill="#059669" font-size="10">冰茶</text>
+    <path d="M850 258 C870 258 870 308 890 308" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="277" text-anchor="middle" fill="#059669" font-size="10">之后联系</text>
+    <line x1="1020" y1="308" x2="1060" y2="208" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="1040" y="256" text-anchor="middle" fill="#2563eb" font-size="10">莉莉子</text>
+    <rect x="40" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="105" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">告诉谁？</text>
+    <rect x="210" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="275" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">喜欢什么？</text>
+    <rect x="380" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="445" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">没问题吗？</text>
+    <rect x="550" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="615" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">在意？</text>
+    <rect x="720" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="785" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">联络？</text>
+    <rect x="890" y="286" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="955" y="309" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">浴衣？(Save3)</text>
+    <rect x="1060" y="190" width="110" height="36" rx="8" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+    <text x="1115" y="209" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">二见原莉莉子</text>
+  </g>
+  <g class="hl-4">
+    <path d="M170 208 C190 208 190 258 210 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="190" y="227" text-anchor="middle" fill="#059669" font-size="10">莉莉子同学</text>
+    <path d="M340 258 C360 258 360 258 380 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="360" y="252" text-anchor="middle" fill="#059669" font-size="10">询问本人</text>
+    <path d="M510 258 C530 258 530 258 550 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="530" y="252" text-anchor="middle" fill="#059669" font-size="10">寻求帮助</text>
+    <path d="M680 258 C700 258 700 258 720 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="700" y="252" text-anchor="middle" fill="#059669" font-size="10">冰茶</text>
+    <path d="M850 258 C870 258 870 208 890 208" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="227" text-anchor="middle" fill="#059669" font-size="10">现在联系</text>
+    <path d="M850 258 C870 258 870 308 890 308" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="277" text-anchor="middle" fill="#059669" font-size="10">之后联系</text>
+    <line x1="1020" y1="208" x2="1060" y2="258" stroke="#9333ea" stroke-width="2.5"/>
+    <text x="1040" y="231" text-anchor="middle" fill="#9333ea" font-size="10">惠凪/月望</text>
+    <rect x="40" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="105" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">告诉谁？</text>
+    <rect x="210" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="275" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">喜欢什么？</text>
+    <rect x="380" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="445" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">没问题吗？</text>
+    <rect x="550" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="615" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">在意？</text>
+    <rect x="720" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="785" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">联络？</text>
+    <rect x="890" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="955" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">浴衣？(Save2)</text>
+    <rect x="1060" y="240" width="110" height="36" rx="8" fill="#9333ea" stroke="#9333ea" stroke-width="2"/>
+    <text x="1115" y="259" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">砾川美玖(二周目)</text>
+  </g>
+  <g class="hl-5">
+    <path d="M170 208 C190 208 190 258 210 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="190" y="227" text-anchor="middle" fill="#059669" font-size="10">莉莉子同学</text>
+    <path d="M340 258 C360 258 360 258 380 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="360" y="252" text-anchor="middle" fill="#059669" font-size="10">询问本人</text>
+    <path d="M510 258 C530 258 530 258 550 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="530" y="252" text-anchor="middle" fill="#059669" font-size="10">寻求帮助</text>
+    <path d="M680 258 C700 258 700 258 720 258" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="700" y="252" text-anchor="middle" fill="#059669" font-size="10">冰茶</text>
+    <path d="M850 258 C870 258 870 308 890 308" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="870" y="277" text-anchor="middle" fill="#059669" font-size="10">之后联系</text>
+    <line x1="1020" y1="308" x2="1060" y2="308" stroke="#ea580c" stroke-width="2.5"/>
+    <text x="1040" y="306" text-anchor="middle" fill="#ea580c" font-size="10">惠凪/月望</text>
+    <rect x="40" y="186" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="105" y="209" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">告诉谁？</text>
+    <rect x="210" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="275" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">喜欢什么？</text>
+    <rect x="380" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="445" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">没问题吗？</text>
+    <rect x="550" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="615" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">在意？</text>
+    <rect x="720" y="236" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="785" y="259" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">联络？</text>
+    <rect x="890" y="286" width="130" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="955" y="309" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">浴衣？(Save3)</text>
+    <rect x="1060" y="290" width="110" height="36" rx="8" fill="#ea580c" stroke="#ea580c" stroke-width="2"/>
+    <text x="1115" y="309" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">茶园那优花(二周目)</text>
+  </g>
 </svg>
