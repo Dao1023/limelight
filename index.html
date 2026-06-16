@@ -11,9 +11,6 @@
     <h1 class="text-3xl font-bold text-center text-gray-800 mb-2">LimeLight 决策树</h1>
     <p class="text-center text-gray-400 text-sm mb-8">触碰结局节点，高亮该角色的完整决策路径</p>
 
-    <!-- 结局按钮 -->
-    <div id="ending-buttons" class="flex flex-wrap justify-center gap-3 mb-8"></div>
-
     <!-- 路径信息 -->
     <div id="info" class="text-center text-sm text-gray-500 mb-6 h-5"></div>
 
@@ -300,73 +297,39 @@
       text.textContent = route.character + (route.isNG ? "(二周目)" : "");
       g.appendChild(text);
 
+      // 触碰高亮，离开消失
+      g.addEventListener("mouseenter", () => applyHighlight(endingId));
+      g.addEventListener("mouseleave", () => clearHighlight());
+
       svg.appendChild(g);
       endingEls[endingId] = { g, rect, text };
     }
 
-    // ==================== 结局按钮 ====================
-    const btnContainer = document.getElementById("ending-buttons");
-    for (const endingId of endingList) {
-      const route = routes[endingId];
-      const btn = document.createElement("button");
-      btn.className = "px-4 py-2 rounded-full text-sm font-medium border-2 transition-all";
-      btn.style.borderColor = route.color;
-      btn.style.color = route.color;
-      btn.textContent = route.character + (route.isNG ? "(二周目)" : "");
-      btn.dataset.ending = endingId;
-
-      btn.addEventListener("click", () => {
-        const isActive = btn.dataset.active === "true";
-        clearHighlight();
-        if (!isActive) {
-          applyHighlight(endingId);
-          btn.dataset.active = "true";
-          btn.style.backgroundColor = route.color;
-          btn.style.color = "#fff";
-        } else {
-          btn.dataset.active = "false";
-        }
-      });
-
-      btnContainer.appendChild(btn);
-    }
-
     // ==================== 高亮逻辑 ====================
     function clearHighlight() {
-      // 重置所有节点
       for (const node of tree) {
         const ne = nodeEls[node.id];
         ne.rect.setAttribute("fill", "#f9fafb");
         ne.rect.setAttribute("stroke", "#d1d5db");
         ne.text.setAttribute("fill", "#374151");
       }
-      // 重置所有边
       for (const e of edgeEls) {
         e.path.setAttribute("stroke", "#d1d5db");
         e.path.setAttribute("stroke-width", "1.5");
         e.label.setAttribute("fill", "#9ca3af");
       }
-      // 重置结局连线
       for (const e of endingEdgeEls) {
         const route = routes[e.ending];
         e.path.setAttribute("stroke", route.color + "30");
         e.path.setAttribute("stroke-width", "1.5");
         e.label.setAttribute("fill", "#9ca3af");
       }
-      // 重置结局节点
       for (const endingId of endingList) {
         const route = routes[endingId];
         const ee = endingEls[endingId];
         ee.rect.setAttribute("fill", "#fff");
         ee.rect.setAttribute("stroke-width", "2");
         ee.text.setAttribute("fill", route.color);
-      }
-      // 重置按钮
-      for (const btn of btnContainer.children) {
-        const route = routes[btn.dataset.ending];
-        btn.dataset.active = "false";
-        btn.style.backgroundColor = "#fff";
-        btn.style.color = route.color;
       }
       document.getElementById("info").textContent = "";
     }
