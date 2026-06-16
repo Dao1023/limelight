@@ -54,6 +54,10 @@
         character: "茶园那优花", color: "#ea580c", isNG: true,
         steps: ["莉莉子同学", "询问本人", "寻求帮助", "冰茶", "继续思考下去", "之后再联系", "惠凪/月望"],
       },
+      "ending-normal": {
+        character: "Normal End", color: "#6b7280", isNG: false,
+        steps: ["（在任意存档点选择不属于该节点的选项）"],
+      },
     };
 
     // ==================== 决策树节点 ====================
@@ -89,6 +93,10 @@
       { from: "save3", opt: 0, ending: "ending-anju" },
       { from: "save3", opt: 1, ending: "ending-ririko" },
       { from: "save3", opt: 2, ending: "ending-nanaka" },
+      // Normal End：从任意存档点乱选触发
+      { from: "save1", opt: -1, ending: "ending-normal" },
+      { from: "save2", opt: -1, ending: "ending-normal" },
+      { from: "save3", opt: -1, ending: "ending-normal" },
     ];
 
     // ==================== 布局计算 ====================
@@ -154,32 +162,44 @@
     function getRouteHL(endingId) {
       const route = routes[endingId];
       const nodes = new Set();
-      const edges = new Set();
+      const edgeSet = new Set();
+
+      if (endingId === "ending-normal") {
+        // Normal End：高亮所有存档点
+        ["save1", "save2", "save3"].forEach(n => nodes.add(n));
+        // 也高亮到达存档点的路径
+        ["5-3-2a", "5-3-2b"].forEach(n => nodes.add(n));
+        ["5-3-2a|0|save1", "5-3-2a|1|save2", "5-3-2b|0|save2", "5-3-2b|1|save3"].forEach(e => edgeSet.add(e));
+        // 高亮前段
+        ["1-5", "2-5-a", "2-5-b", "3-3-a", "3-3-b", "5-3-1a", "5-3-1b"].forEach(n => nodes.add(n));
+        ["1-5|0|2-5-a", "1-5|1|2-5-b", "2-5-a|0|3-3-a", "2-5-a|1|3-3-b",
+         "2-5-b|0|3-3-a", "2-5-b|1|3-3-b", "3-3-a|0|5-3-1a", "3-3-a|1|5-3-1b",
+         "3-3-b|0|5-3-1a", "3-3-b|1|5-3-1b", "5-3-1a|0|5-3-2a", "5-3-1a|1|5-3-2b",
+         "5-3-1b|0|5-3-2a", "5-3-1b|1|5-3-2b"].forEach(e => edgeSet.add(e));
+        return { nodes, edges: edgeSet };
+      }
 
       const isGroup1 = (endingId === "ending-nagi" || endingId === "ending-mochi");
 
-      // 公共前段
       if (isGroup1) {
         ["1-5", "2-5-a", "3-3-a", "5-3-1a"].forEach(n => nodes.add(n));
-        ["1-5|0|2-5-a", "2-5-a|0|3-3-a", "3-3-a|0|5-3-1a", "5-3-1a|0|5-3-2a"].forEach(e => edges.add(e));
-        // Save1 路线
+        ["1-5|0|2-5-a", "2-5-a|0|3-3-a", "3-3-a|0|5-3-1a", "5-3-1a|0|5-3-2a"].forEach(e => edgeSet.add(e));
         ["5-3-2a", "save1"].forEach(n => nodes.add(n));
-        ["5-3-2a|0|save1"].forEach(e => edges.add(e));
-        // Save2 路线（惠凪/月望也可从Save2到达）
+        ["5-3-2a|0|save1"].forEach(e => edgeSet.add(e));
         ["save2"].forEach(n => nodes.add(n));
-        ["5-3-2a|1|save2"].forEach(e => edges.add(e));
+        ["5-3-2a|1|save2"].forEach(e => edgeSet.add(e));
       } else {
         ["1-5", "2-5-b", "3-3-b", "5-3-1b", "5-3-2b"].forEach(n => nodes.add(n));
-        ["1-5|1|2-5-b", "2-5-b|1|3-3-b", "3-3-b|1|5-3-1b", "5-3-1b|1|5-3-2b"].forEach(e => edges.add(e));
+        ["1-5|1|2-5-b", "2-5-b|1|3-3-b", "3-3-b|1|5-3-1b", "5-3-1b|1|5-3-2b"].forEach(e => edgeSet.add(e));
         if (endingId === "ending-miku") {
           nodes.add("save2");
-          edges.add("5-3-2b|0|save2");
+          edgeSet.add("5-3-2b|0|save2");
         } else {
           nodes.add("save3");
-          edges.add("5-3-2b|1|save3");
+          edgeSet.add("5-3-2b|1|save3");
         }
       }
-      return { nodes, edges };
+      return { nodes, edges: edgeSet };
     }
 
     // 绘制连线
@@ -239,7 +259,7 @@
         "font-family": "Microsoft YaHei, sans-serif",
       });
       const fromNode = tree.find(n => n.id === link.from);
-      label.textContent = fromNode.opts[link.opt];
+      label.textContent = link.opt === -1 ? "（乱选）" : fromNode.opts[link.opt];
       svg.appendChild(label);
 
       endingEdgeEls.push({ ending: link.ending, path, label });
