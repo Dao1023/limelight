@@ -117,13 +117,15 @@ let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${svgW}" height="${svg
 // CSS 动画
 svg += `<style>\n`;
 svg += `  text { dominant-baseline: middle; }\n`;
+const segPct = 100 / animRoutes.length;
+const showRatio = 1.0; // 无间隙，路线间直接切换
 for (let r = 0; r < animRoutes.length; r++) {
-  const startPct = (r / animRoutes.length * 100).toFixed(2);
-  const endPct = ((r + 1) / animRoutes.length * 100).toFixed(2);
-  svg += `  .hl-${r} { animation: hl-${r} ${DURATION}s infinite; opacity: 0; }\n`;
+  const segStart = (r * segPct).toFixed(2);
+  const showEnd = (r * segPct + segPct * showRatio).toFixed(2);
+  svg += `  .hl-${r} { animation: hl-${r} ${DURATION}s step-end infinite; opacity: 0; }\n`;
   svg += `  @keyframes hl-${r} {\n`;
-  svg += `    ${startPct}%, ${endPct}% { opacity: 1; }\n`;
-  svg += `    ${endPct}%, 100% { opacity: 0; }\n`;
+  svg += `    ${segStart}% { opacity: 1; }\n`;
+  svg += `    ${showEnd}% { opacity: 0; }\n`;
   svg += `  }\n`;
 }
 svg += `  @media (prefers-reduced-motion: reduce) {\n`;
