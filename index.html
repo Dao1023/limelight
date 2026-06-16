@@ -113,15 +113,25 @@
       layers[node.layer].push(node);
     }
 
-    // 计算每个节点的坐标
-    const pos = {};
     const maxLayerSize = Math.max(...layers.map(l => l.length));
     const totalH = maxLayerSize * NODE_H + (maxLayerSize - 1) * ROW_GAP;
 
+    const endingX = PAD + layers.length * COL_GAP;
+    const endingList = Object.keys(routes);
+    const ENDING_W = 110;
+    const ENDING_H = 36;
+    const endingGap = 14;
+    const endingsTotalH = endingList.length * ENDING_H + (endingList.length - 1) * endingGap;
+
+    const svgW = endingX + ENDING_W + PAD;
+    const svgH = Math.max(totalH, endingsTotalH) + PAD * 2;
+
+    // 计算每个节点的坐标（整体垂直居中）
+    const pos = {};
     for (let l = 0; l < layers.length; l++) {
       const layer = layers[l];
       const layerH = layer.length * NODE_H + (layer.length - 1) * ROW_GAP;
-      const startY = (totalH - layerH) / 2;
+      const startY = (svgH - layerH) / 2;
       for (let i = 0; i < layer.length; i++) {
         pos[layer[i].id] = {
           x: PAD + l * COL_GAP,
@@ -131,13 +141,7 @@
     }
 
     // 结局坐标 - 垂直居中对齐
-    const endingX = PAD + layers.length * COL_GAP;
-    const endingList = Object.keys(routes);
-    const ENDING_W = 110;
-    const ENDING_H = 36;
-    const endingGap = 14;
-    const endingsTotalH = endingList.length * ENDING_H + (endingList.length - 1) * endingGap;
-    const endingStartY = (totalH - endingsTotalH) / 2 + PAD;
+    const endingStartY = (svgH - endingsTotalH) / 2;
     const endingPos = {};
     for (let i = 0; i < endingList.length; i++) {
       endingPos[endingList[i]] = {
@@ -145,9 +149,6 @@
         y: endingStartY + i * (ENDING_H + endingGap),
       };
     }
-
-    const svgW = endingX + ENDING_W + PAD;
-    const svgH = totalH + PAD * 2;
 
     // ==================== SVG 渲染 ====================
     const svg = document.getElementById("tree");
