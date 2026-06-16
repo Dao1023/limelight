@@ -120,14 +120,9 @@ svg += `  text { dominant-baseline: middle; }\n`;
 for (let r = 0; r < animRoutes.length; r++) {
   const startPct = (r / animRoutes.length * 100).toFixed(2);
   const endPct = ((r + 1) / animRoutes.length * 100).toFixed(2);
-  const fade = 1.5; // 淡入淡出占比
-  const fadeInEnd = (parseFloat(startPct) + fade).toFixed(2);
-  const fadeOutStart = (parseFloat(endPct) - fade).toFixed(2);
   svg += `  .hl-${r} { animation: hl-${r} ${DURATION}s infinite; opacity: 0; }\n`;
   svg += `  @keyframes hl-${r} {\n`;
-  svg += `    ${startPct}%, ${fadeInEnd}% { opacity: 0; }\n`;
-  svg += `    ${fadeInEnd}%, ${fadeOutStart}% { opacity: 1; }\n`;
-  svg += `    ${fadeOutStart}%, ${endPct}% { opacity: 0; }\n`;
+  svg += `    ${startPct}%, ${endPct}% { opacity: 1; }\n`;
   svg += `    ${endPct}%, 100% { opacity: 0; }\n`;
   svg += `  }\n`;
 }

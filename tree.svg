@@ -3,44 +3,32 @@
   text { dominant-baseline: middle; }
   .hl-0 { animation: hl-0 18s infinite; opacity: 0; }
   @keyframes hl-0 {
-    0.00%, 1.50% { opacity: 0; }
-    1.50%, 15.17% { opacity: 1; }
-    15.17%, 16.67% { opacity: 0; }
+    0.00%, 16.67% { opacity: 1; }
     16.67%, 100% { opacity: 0; }
   }
   .hl-1 { animation: hl-1 18s infinite; opacity: 0; }
   @keyframes hl-1 {
-    16.67%, 18.17% { opacity: 0; }
-    18.17%, 31.83% { opacity: 1; }
-    31.83%, 33.33% { opacity: 0; }
+    16.67%, 33.33% { opacity: 1; }
     33.33%, 100% { opacity: 0; }
   }
   .hl-2 { animation: hl-2 18s infinite; opacity: 0; }
   @keyframes hl-2 {
-    33.33%, 34.83% { opacity: 0; }
-    34.83%, 48.50% { opacity: 1; }
-    48.50%, 50.00% { opacity: 0; }
+    33.33%, 50.00% { opacity: 1; }
     50.00%, 100% { opacity: 0; }
   }
   .hl-3 { animation: hl-3 18s infinite; opacity: 0; }
   @keyframes hl-3 {
-    50.00%, 51.50% { opacity: 0; }
-    51.50%, 65.17% { opacity: 1; }
-    65.17%, 66.67% { opacity: 0; }
+    50.00%, 66.67% { opacity: 1; }
     66.67%, 100% { opacity: 0; }
   }
   .hl-4 { animation: hl-4 18s infinite; opacity: 0; }
   @keyframes hl-4 {
-    66.67%, 68.17% { opacity: 0; }
-    68.17%, 81.83% { opacity: 1; }
-    81.83%, 83.33% { opacity: 0; }
+    66.67%, 83.33% { opacity: 1; }
     83.33%, 100% { opacity: 0; }
   }
   .hl-5 { animation: hl-5 18s infinite; opacity: 0; }
   @keyframes hl-5 {
-    83.33%, 84.83% { opacity: 0; }
-    84.83%, 98.50% { opacity: 1; }
-    98.50%, 100.00% { opacity: 0; }
+    83.33%, 100.00% { opacity: 1; }
     100.00%, 100% { opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
